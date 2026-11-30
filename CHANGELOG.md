@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-30
+
+### Changed
+
+- dps310 reads its 16-bit and 24-bit counts with `bytes.read_u16_be` and `bytes.read_u24_be` and extends their sign with `bits.sign_extend`.  No signature and no answer changes.
+- The toolchain floor is 0.26.7, the release in which `bytes.read_u16_be` and `bytes.read_u24_be` over a device buffer link the shared reader of their width and order.
+
 ## 0.2.0 — 2026-11-24
 
 The register reads and writes, and the bus set-up, are devices-nv's `RegPort` and `wiring_*` functions, and `Dps310Port` is smaller by them.  The release depends on devices-nv 0.4.1.

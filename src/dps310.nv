@@ -333,11 +333,11 @@ pub fn conversion_us(osr: Int) -> Int
 
 // The signed 24-bit count at `i` of `b`, most significant byte first.
 fn s24_at(b: DevBytes, i: Int) -> Int
-    dev_bus.dev_sign_extend((b[i] as Int << 16) | (b[i + 1] as Int << 8) | b[i + 2] as Int, 24)
+    bits.sign_extend(bytes.read_u24_be(b, i), 24)
 
 // The signed 16-bit value at `i` of `b`, most significant byte first.
 fn s16_at(b: DevBytes, i: Int) -> Int
-    dev_bus.dev_sign_extend((b[i] as Int << 8) | b[i + 1] as Int, 16)
+    bits.sign_extend(bytes.read_u16_be(b, i), 16)
 
 // The coefficients from the 18 bytes at 0x10 (Table 18): c0 is
 // byte 0 and the high nibble of byte 1, c1 the low nibble of byte 1 and
